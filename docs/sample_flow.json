@@ -1,0 +1,335 @@
+{
+  "user_input": "Design stock liquidation model for excess electronics inventory worth $1.5M",
+
+  "intake_analysis": {
+    "domain": "inventory_liquidation",
+    "goal_type": "operational_design",
+    "entities": ["excess inventory", "electronics products", "liquidation channels", "B2B buyers", "pricing models"],
+    "constraints_detected": ["$1.5M inventory value", "electronics vertical"],
+    "ambiguities": ["target buyer segment unclear", "pricing model not specified", "timeline not defined", "geographic scope unknown", "payment terms undefined"],
+    "initial_context": {
+      "industry": "electronics",
+      "scale": "mid-market",
+      "urgency": "high",
+      "complexity": "medium"
+    },
+    "confidence": 0.65
+  },
+
+  "generated_questions": [
+    {
+      "question_text": "What is your target business model for this liquidation?",
+      "question_type": "single_choice",
+      "category": "business_model",
+      "options": [
+        {"value": "b2b", "label": "B2B Only", "description": "Sell exclusively to business buyers and resellers"},
+        {"value": "b2c", "label": "B2C Only", "description": "Sell directly to end consumers"},
+        {"value": "hybrid", "label": "Hybrid B2B + B2C", "description": "Multi-channel approach serving both segments"}
+      ],
+      "validation_rules": {"required": true},
+      "is_required": true,
+      "priority": 1,
+      "rationale": "Business model determines channel strategy, pricing approach, and operational requirements"
+    },
+    {
+      "question_text": "What pricing strategy do you prefer?",
+      "question_type": "single_choice",
+      "category": "business_model",
+      "options": [
+        {"value": "auction", "label": "Auction-Based", "description": "Competitive bidding drives price discovery"},
+        {"value": "fixed", "label": "Fixed Price", "description": "Set prices based on market value assessment"},
+        {"value": "hybrid", "label": "Hybrid", "description": "Auction for high-value items, fixed for bulk lots"}
+      ],
+      "validation_rules": {"required": true},
+      "is_required": true,
+      "priority": 1,
+      "rationale": "Pricing model affects revenue recovery rate, speed of liquidation, and buyer experience"
+    },
+    {
+      "question_text": "What is the total inventory value you need to liquidate?",
+      "question_type": "number",
+      "category": "financials",
+      "options": [],
+      "validation_rules": {"required": true, "min": 10000, "max": 100000000},
+      "is_required": true,
+      "priority": 2,
+      "rationale": "Inventory value determines scale of operations, required infrastructure, and viable channels"
+    },
+    {
+      "question_text": "Which payment and security structures are acceptable?",
+      "question_type": "multi_choice",
+      "category": "financials",
+      "options": [
+        {"value": "escrow", "label": "Escrow Service", "description": "Third-party holds funds until delivery confirmed"},
+        {"value": "deposit", "label": "Deposit + Balance", "description": "Upfront deposit with balance on delivery"},
+        {"value": "net30", "label": "Net 30 Terms", "description": "Payment within 30 days of invoice"},
+        {"value": "prepaid", "label": "Full Prepayment", "description": "100% payment before shipment"},
+        {"value": "lc", "label": "Letter of Credit", "description": "Bank-guaranteed payment instrument"}
+      ],
+      "validation_rules": {"required": true},
+      "is_required": true,
+      "priority": 2,
+      "rationale": "Payment structure affects cash flow, risk exposure, and buyer willingness to transact"
+    },
+    {
+      "question_text": "What is your target timeline for completing the liquidation?",
+      "question_type": "single_choice",
+      "category": "timeline",
+      "options": [
+        {"value": "30days", "label": "30 Days (Urgent)", "description": "Fire sale - maximize speed over recovery"},
+        {"value": "90days", "label": "90 Days (Standard)", "description": "Balanced approach"},
+        {"value": "180days", "label": "180 Days (Patient)", "description": "Maximize recovery value"}
+      ],
+      "validation_rules": {"required": true},
+      "is_required": true,
+      "priority": 1,
+      "rationale": "Timeline directly impacts which liquidation channels are viable and expected recovery rates"
+    },
+    {
+      "question_text": "Which jurisdictions must the operation comply with?",
+      "question_type": "text",
+      "category": "legal",
+      "options": [],
+      "validation_rules": {"required": true},
+      "is_required": true,
+      "priority": 3,
+      "rationale": "Legal jurisdiction affects escrow requirements, consumer protection rules, and tax obligations"
+    },
+    {
+      "question_text": "What product categories are included in the inventory?",
+      "question_type": "multi_choice",
+      "category": "operations",
+      "options": [
+        {"value": "consumer_electronics", "label": "Consumer Electronics", "description": "Phones, tablets, laptops, accessories"},
+        {"value": "industrial", "label": "Industrial Equipment", "description": "Machinery, components, tools"},
+        {"value": "components", "label": "Electronic Components", "description": "Chips, boards, sensors, cables"},
+        {"value": "networking", "label": "Networking Equipment", "description": "Routers, switches, servers"},
+        {"value": "refurbished", "label": "Refurbished/Returns", "description": "Previously used or returned items"}
+      ],
+      "validation_rules": {"required": true},
+      "is_required": true,
+      "priority": 2,
+      "rationale": "Product categories determine buyer segments, handling requirements, and optimal sales channels"
+    }
+  ],
+
+  "user_answers": [
+    {"question_id": "q-001", "value": {"value": "b2b"}, "raw_text": "B2B Only"},
+    {"question_id": "q-002", "value": {"value": "hybrid"}, "raw_text": "Hybrid pricing"},
+    {"question_id": "q-003", "value": {"value": 1500000}, "raw_text": "1.5 million USD"},
+    {"question_id": "q-004", "value": {"value": ["escrow", "deposit"]}, "raw_text": "Escrow and deposit"},
+    {"question_id": "q-005", "value": {"value": "90days"}, "raw_text": "90 days"},
+    {"question_id": "q-006", "value": {"value": "United States and European Union"}, "raw_text": "US and EU"},
+    {"question_id": "q-007", "value": {"value": ["consumer_electronics", "industrial"]}, "raw_text": "Electronics and industrial"}
+  ],
+
+  "validation_result": {
+    "validations": [
+      {"question_id": "q-001", "is_valid": true, "issues": [], "suggestion": null, "confidence": 0.98},
+      {"question_id": "q-002", "is_valid": true, "issues": [], "suggestion": null, "confidence": 0.95},
+      {"question_id": "q-003", "is_valid": true, "issues": [], "suggestion": null, "confidence": 0.99},
+      {"question_id": "q-004", "is_valid": true, "issues": [], "suggestion": null, "confidence": 0.96},
+      {"question_id": "q-005", "is_valid": true, "issues": [], "suggestion": null, "confidence": 0.90},
+      {"question_id": "q-006", "is_valid": true, "issues": [], "suggestion": null, "confidence": 0.94},
+      {"question_id": "q-007", "is_valid": true, "issues": [], "suggestion": null, "confidence": 0.97}
+    ],
+    "cross_answer_issues": [
+      {
+        "question_ids": ["q-003", "q-005"],
+        "issue": "Liquidating $1.5M in electronics inventory within 90 days is ambitious. Hybrid pricing helps but requires rapid buyer acquisition. Consider whether 90-day window includes platform setup time.",
+        "severity": "warning"
+      }
+    ],
+    "overall_valid": true,
+    "readiness_for_decision": 0.92
+  },
+
+  "decision_options": [
+    {
+      "title": "Online Auction Marketplace",
+      "description": "Build a dedicated B2B auction platform for electronics liquidation. High-value items sold through timed auctions with competitive bidding. Platform handles listing, bidding, escrow, and settlement. Requires buyer registration and verification for B2B compliance.",
+      "option_type": "marketplace",
+      "rationale": "Auction model maximizes recovery value through price discovery and buyer competition. Electronics buyers are accustomed to auction formats from existing platforms.",
+      "pros": ["Highest revenue recovery potential (70-85%)", "Market-driven fair pricing", "Buyer competition drives prices up", "Scalable to multiple product categories", "Rich data on market demand"],
+      "cons": ["Longer setup time (60-90 days to MVP)", "Requires critical mass of registered buyers", "Technology investment ($80K-120K)", "Auction fatigue risk if volume too high"],
+      "constraints": ["Requires minimum 50 registered buyers for viable auctions", "Escrow integration mandatory for US/EU compliance"],
+      "requirements": ["Auction engine development", "Payment gateway integration", "Buyer verification system", "Inventory catalog system"],
+      "estimated_cost": {"min_amount": 80000, "max_amount": 120000, "currency": "USD", "breakdown": {"platform_development": 60000, "payment_integration": 15000, "legal_compliance": 10000, "marketing_launch": 15000}},
+      "estimated_timeline": {"min_days": 60, "max_days": 90, "phases": [{"name": "Platform Build", "days": 40}, {"name": "Buyer Acquisition", "days": 20}, {"name": "First Auctions", "days": 20}]},
+      "confidence": 0.82
+    },
+    {
+      "title": "Fixed-Price Bulk Liquidation",
+      "description": "Partner with established B2B liquidation networks to sell inventory in bulk lots at fixed prices. Leverage existing buyer relationships and logistics infrastructure. Focus on speed over maximum recovery.",
+      "option_type": "partnership",
+      "rationale": "Fastest path to liquidation with minimal technology investment. Trades recovery rate for speed and simplicity.",
+      "pros": ["Fastest time to revenue (15-30 days)", "Minimal technology investment ($15K-25K)", "Leverages existing buyer networks", "Lower operational complexity"],
+      "cons": ["Lower recovery rate (40-55% of retail)", "Less control over pricing", "Dependency on partner networks", "Limited data capture on buyer demand"],
+      "constraints": ["Recovery rate likely below 55%", "Partner terms may restrict pricing flexibility"],
+      "requirements": ["Liquidation partner agreements", "Inventory grading and lot creation", "Logistics coordination", "Basic listing platform"],
+      "estimated_cost": {"min_amount": 15000, "max_amount": 25000, "currency": "USD", "breakdown": {"partner_setup": 5000, "inventory_grading": 5000, "logistics": 8000, "legal": 5000}},
+      "estimated_timeline": {"min_days": 15, "max_days": 30, "phases": [{"name": "Partner Selection", "days": 7}, {"name": "Inventory Prep", "days": 10}, {"name": "Sales Execution", "days": 13}]},
+      "confidence": 0.78
+    },
+    {
+      "title": "Hybrid Marketplace with Tiered Pricing",
+      "description": "Combine auction and fixed-price models in a single platform. High-value items (>$1K unit) sold via timed B2B auctions. Bulk commodity items sold at fixed prices with volume discounts. Escrow for auctions, deposit+balance for fixed sales.",
+      "option_type": "hybrid_marketplace",
+      "rationale": "Optimizes recovery by matching pricing model to item value. Auctions capture premium on desirable items while fixed pricing ensures rapid movement of bulk inventory.",
+      "pros": ["Balanced recovery rate (60-75%)", "Faster than pure auction (75 days vs 90)", "Serves both premium and bulk buyers", "Flexible payment structures", "Scalable architecture for future inventory"],
+      "cons": ["More complex operations than either pure model", "Dual infrastructure requirement", "Requires both buyer segments", "Higher initial investment than fixed-price only"],
+      "constraints": ["Need clear item categorization criteria", "Dual payment flow (escrow + deposit) adds complexity"],
+      "requirements": ["Hybrid platform with auction + catalog", "Escrow and deposit payment flows", "Inventory categorization engine", "Buyer segmentation and onboarding", "US/EU legal compliance for both models"],
+      "estimated_cost": {"min_amount": 95000, "max_amount": 150000, "currency": "USD", "breakdown": {"platform_development": 70000, "payment_integration": 20000, "legal_compliance": 15000, "marketing_launch": 20000, "operations_setup": 15000}},
+      "estimated_timeline": {"min_days": 60, "max_days": 75, "phases": [{"name": "Platform Build", "days": 35}, {"name": "Buyer Acquisition", "days": 15}, {"name": "Fixed-Price Launch", "days": 10}, {"name": "Auction Launch", "days": 15}]},
+      "confidence": 0.87
+    }
+  ],
+
+  "scoring": {
+    "scores": [
+      {
+        "option_index": 0,
+        "dimension_scores": [
+          {"dimension": "revenue_potential", "score": 85, "weight": 0.25, "weighted_score": 21.25, "explanation": "Auction model achieves highest recovery rates (70-85%) through competitive bidding", "evidence": ["B2B electronics auctions historically achieve 70-85% recovery"]},
+          {"dimension": "time_to_market", "score": 45, "weight": 0.20, "weighted_score": 9.00, "explanation": "60-90 day setup is slow for a 90-day total window", "evidence": ["Platform build alone takes 40 days"]},
+          {"dimension": "operational_risk", "score": 60, "weight": 0.20, "weighted_score": 12.00, "explanation": "Moderate risk - depends on buyer acquisition success", "evidence": ["Need 50+ registered buyers for viable auctions"]},
+          {"dimension": "scalability", "score": 80, "weight": 0.20, "weighted_score": 16.00, "explanation": "Platform can handle future inventory beyond initial $1.5M", "evidence": ["Auction engine reusable across product categories"]},
+          {"dimension": "cost_efficiency", "score": 55, "weight": 0.15, "weighted_score": 8.25, "explanation": "$80-120K investment is significant but justified by higher recovery", "evidence": ["Break-even at ~60% recovery on $1.5M = $900K"]}
+        ],
+        "total_weighted_score": 66.50
+      },
+      {
+        "option_index": 1,
+        "dimension_scores": [
+          {"dimension": "revenue_potential", "score": 40, "weight": 0.25, "weighted_score": 10.00, "explanation": "40-55% recovery rate is lowest among options", "evidence": ["Bulk liquidation typically yields 40-55% of retail"]},
+          {"dimension": "time_to_market", "score": 92, "weight": 0.20, "weighted_score": 18.40, "explanation": "15-30 days is fastest path to revenue", "evidence": ["Leverages existing partner networks"]},
+          {"dimension": "operational_risk", "score": 85, "weight": 0.20, "weighted_score": 17.00, "explanation": "Low risk - proven model with established partners", "evidence": ["No technology build required"]},
+          {"dimension": "scalability", "score": 45, "weight": 0.20, "weighted_score": 9.00, "explanation": "Limited scalability - dependent on partner capacity", "evidence": ["Partner networks have volume limits"]},
+          {"dimension": "cost_efficiency", "score": 82, "weight": 0.15, "weighted_score": 12.30, "explanation": "$15-25K is minimal investment", "evidence": ["Low overhead, fast ROI"]}
+        ],
+        "total_weighted_score": 66.70
+      },
+      {
+        "option_index": 2,
+        "dimension_scores": [
+          {"dimension": "revenue_potential", "score": 78, "weight": 0.25, "weighted_score": 19.50, "explanation": "60-75% recovery balances premium auction value with bulk speed", "evidence": ["Tiered approach captures value across item segments"]},
+          {"dimension": "time_to_market", "score": 65, "weight": 0.20, "weighted_score": 13.00, "explanation": "60-75 days is feasible within 90-day window", "evidence": ["Fixed-price can launch at day 45, auctions at day 60"]},
+          {"dimension": "operational_risk", "score": 62, "weight": 0.20, "weighted_score": 12.40, "explanation": "Moderate - dual model adds complexity but phased launch reduces risk", "evidence": ["Fixed-price launches first, de-risking auction phase"]},
+          {"dimension": "scalability", "score": 88, "weight": 0.20, "weighted_score": 17.60, "explanation": "Most scalable - handles any inventory mix", "evidence": ["Architecture supports future product categories and pricing models"]},
+          {"dimension": "cost_efficiency", "score": 58, "weight": 0.15, "weighted_score": 8.70, "explanation": "$95-150K is highest but best ROI given recovery rate", "evidence": ["Expected recovery $900K-1.125M on $1.5M inventory"]}
+        ],
+        "total_weighted_score": 71.20
+      }
+    ],
+    "ranking": [2, 1, 0],
+    "confidence": 0.85
+  },
+
+  "recommendation": {
+    "recommended_index": 2,
+    "confidence": 0.87,
+    "reasoning": "The Hybrid Marketplace with Tiered Pricing achieves the best balance across all scoring dimensions. It scores highest overall (71.20) by combining the revenue potential of auctions with the speed of fixed pricing. The phased launch approach (fixed-price first at day 45, auctions at day 60) fits within the 90-day timeline while maximizing recovery. The architecture is most scalable for future inventory cycles. While the cost is highest ($95-150K), the expected recovery of $900K-1.125M provides strong ROI.",
+    "caveats": [
+      "Dual infrastructure (auction + catalog) increases operational complexity and requires a broader team",
+      "Success depends on acquiring both premium auction buyers and bulk fixed-price buyers within tight timeline",
+      "US/EU dual-jurisdiction compliance adds legal costs and timeline risk"
+    ]
+  },
+
+  "action_plan": {
+    "title": "Hybrid Marketplace Implementation Plan",
+    "summary": "Build and launch a hybrid B2B electronics liquidation platform combining auction and fixed-price models. Phased rollout: fixed-price catalog first (day 45), auction engine second (day 60). Target 60-75% recovery on $1.5M inventory within 90 days.",
+    "workstreams": [
+      {
+        "name": "technology",
+        "description": "Build hybrid marketplace platform with catalog, auction engine, payment integration, and buyer portal",
+        "estimated_days": 45,
+        "tasks": [
+          {"title": "Platform architecture and tech stack setup", "description": "Design system architecture, set up repositories, CI/CD, staging environment", "task_type": "action", "priority": "critical", "estimated_hours": 40, "dependencies": [], "deliverables": ["Architecture document", "Dev environment", "CI/CD pipeline"], "acceptance_criteria": ["All developers can run locally", "Auto-deploy to staging on merge"]},
+          {"title": "Product catalog and inventory management", "description": "Build inventory database, product listing UI, search and filtering, category management", "task_type": "action", "priority": "critical", "estimated_hours": 80, "dependencies": ["Platform architecture"], "deliverables": ["Catalog API", "Admin upload interface", "Search functionality"], "acceptance_criteria": ["Can list 1000+ items", "Search returns results in <200ms"]},
+          {"title": "Auction engine development", "description": "Timed auction system with bidding, auto-close, winner notification, and bid history", "task_type": "action", "priority": "high", "estimated_hours": 100, "dependencies": ["Product catalog"], "deliverables": ["Auction API", "Bidding interface", "Notification system"], "acceptance_criteria": ["Concurrent bidding works", "Auto-closes on time", "Winner notified within 1 min"]},
+          {"title": "Payment integration (escrow + deposit)", "description": "Integrate escrow service for auctions and deposit/balance flow for fixed-price. Support USD and EUR.", "task_type": "action", "priority": "critical", "estimated_hours": 60, "dependencies": ["Legal compliance review"], "deliverables": ["Payment API", "Escrow integration", "Deposit flow"], "acceptance_criteria": ["End-to-end payment works", "Refund flow tested", "Multi-currency support"]},
+          {"title": "Platform launch and load testing", "description": "Performance testing, security audit, production deployment", "task_type": "milestone", "priority": "high", "estimated_hours": 30, "dependencies": ["All tech tasks"], "deliverables": ["Production deployment", "Load test report"], "acceptance_criteria": ["Handles 500 concurrent users", "No critical security issues"]}
+        ]
+      },
+      {
+        "name": "legal",
+        "description": "Ensure US and EU regulatory compliance for B2B marketplace, escrow, and auction operations",
+        "estimated_days": 30,
+        "tasks": [
+          {"title": "Terms of service and buyer agreements", "description": "Draft ToS, buyer registration agreements, seller terms for B2B marketplace", "task_type": "action", "priority": "critical", "estimated_hours": 40, "dependencies": [], "deliverables": ["ToS document", "Buyer agreement template", "Seller terms"], "acceptance_criteria": ["Reviewed by legal counsel", "Covers US and EU requirements"]},
+          {"title": "Escrow and payment compliance", "description": "Ensure escrow service meets US/EU financial regulations. KYC/AML requirements for B2B buyers.", "task_type": "action", "priority": "critical", "estimated_hours": 30, "dependencies": [], "deliverables": ["Compliance checklist", "KYC process design"], "acceptance_criteria": ["Escrow provider approved", "KYC flow documented"]},
+          {"title": "Auction regulatory review", "description": "Verify auction model complies with applicable regulations in target jurisdictions", "task_type": "action", "priority": "high", "estimated_hours": 20, "dependencies": ["ToS draft"], "deliverables": ["Regulatory assessment", "Required licenses list"], "acceptance_criteria": ["No blocking regulatory issues", "License applications filed if needed"]},
+          {"title": "Legal approval gate", "description": "Final legal sign-off before platform launch", "task_type": "approval_gate", "priority": "critical", "estimated_hours": 5, "dependencies": ["All legal tasks"], "deliverables": ["Legal approval document"], "acceptance_criteria": ["Legal counsel signs off on all documents"]}
+        ]
+      },
+      {
+        "name": "sales",
+        "description": "Build B2B buyer pipeline and seller onboarding process",
+        "estimated_days": 40,
+        "tasks": [
+          {"title": "Buyer segment identification and outreach", "description": "Identify target B2B buyer segments: resellers, refurbishers, wholesalers. Build prospect list of 200+ potential buyers.", "task_type": "action", "priority": "critical", "estimated_hours": 50, "dependencies": [], "deliverables": ["Buyer persona documents", "Prospect list (200+)", "Outreach templates"], "acceptance_criteria": ["200+ qualified prospects identified", "50+ contacted in first 2 weeks"]},
+          {"title": "Buyer onboarding and verification", "description": "Design and implement buyer registration flow with business verification", "task_type": "action", "priority": "high", "estimated_hours": 30, "dependencies": ["Legal KYC process"], "deliverables": ["Registration flow", "Verification checklist"], "acceptance_criteria": ["50+ registered buyers before auction launch"]},
+          {"title": "Seller inventory onboarding", "description": "Catalog all $1.5M inventory: photography, descriptions, grading, lot creation for auction vs fixed", "task_type": "action", "priority": "critical", "estimated_hours": 60, "dependencies": ["Product catalog system"], "deliverables": ["Complete inventory catalog", "Auction lots defined", "Fixed-price lots defined"], "acceptance_criteria": ["100% inventory cataloged", "Items categorized into auction vs fixed"]}
+        ]
+      },
+      {
+        "name": "marketing",
+        "description": "Position platform, build awareness, and drive buyer registration",
+        "estimated_days": 35,
+        "tasks": [
+          {"title": "Brand positioning and messaging", "description": "Define brand identity, value proposition, and key messaging for B2B electronics liquidation marketplace", "task_type": "action", "priority": "high", "estimated_hours": 25, "dependencies": [], "deliverables": ["Brand guidelines", "Value proposition document", "Key messages"], "acceptance_criteria": ["Stakeholder approval on brand direction"]},
+          {"title": "Digital channel setup", "description": "Website landing page, LinkedIn company page, industry directory listings, email marketing setup", "task_type": "action", "priority": "high", "estimated_hours": 30, "dependencies": ["Brand positioning"], "deliverables": ["Landing page live", "LinkedIn page", "Email templates"], "acceptance_criteria": ["Landing page converts at >5%", "Email list of 500+ prospects"]},
+          {"title": "Launch campaign", "description": "Coordinated launch announcement: email blast, LinkedIn campaign, industry PR, partner co-marketing", "task_type": "action", "priority": "medium", "estimated_hours": 35, "dependencies": ["Digital channels", "Platform ready"], "deliverables": ["Campaign plan", "Launch content", "PR coverage"], "acceptance_criteria": ["100+ buyer registrations in first week", "3+ industry mentions"]}
+        ]
+      },
+      {
+        "name": "operations",
+        "description": "Set up logistics, quality assurance, and customer support for marketplace operations",
+        "estimated_days": 50,
+        "tasks": [
+          {"title": "Warehouse and logistics setup", "description": "Organize inventory storage, implement pick/pack/ship processes, negotiate shipping rates for B2B volumes", "task_type": "action", "priority": "critical", "estimated_hours": 50, "dependencies": [], "deliverables": ["Warehouse layout plan", "Shipping partner agreements", "Fulfillment SOP"], "acceptance_criteria": ["Can ship 50 orders/day", "Shipping costs within budget"]},
+          {"title": "Quality assurance and grading", "description": "Establish product grading standards, inspection process, and condition documentation for all inventory", "task_type": "action", "priority": "high", "estimated_hours": 40, "dependencies": ["Inventory onboarding"], "deliverables": ["Grading standards document", "Inspection checklist", "Condition report template"], "acceptance_criteria": ["All items graded", "Grading consistent across inspectors"]},
+          {"title": "Customer support setup", "description": "Set up support channels (email, phone), create FAQ, train support team on auction and fixed-price flows", "task_type": "action", "priority": "medium", "estimated_hours": 25, "dependencies": ["Platform launch"], "deliverables": ["Support email/phone", "FAQ page", "Support playbook"], "acceptance_criteria": ["Response time <4 hours", "Support team trained"]},
+          {"title": "Operations readiness review", "description": "Full operational readiness check before platform launch", "task_type": "approval_gate", "priority": "critical", "estimated_hours": 8, "dependencies": ["All operations tasks"], "deliverables": ["Readiness checklist"], "acceptance_criteria": ["All checkpoints passed", "Ops manager sign-off"]}
+        ]
+      }
+    ],
+    "total_estimated_days": 75,
+    "total_estimated_cost": {
+      "min_amount": 95000,
+      "max_amount": 150000,
+      "currency": "USD",
+      "breakdown": {
+        "technology": 70000,
+        "legal": 15000,
+        "sales": 10000,
+        "marketing": 20000,
+        "operations": 15000,
+        "contingency": 20000
+      }
+    },
+    "risk_assessment": {
+      "risks": [
+        {"description": "Buyer acquisition may not reach critical mass (50+) within timeline", "severity": "high", "mitigation": "Start outreach in week 1, offer early-bird incentives, leverage existing industry contacts"},
+        {"description": "US/EU dual compliance may delay launch", "severity": "medium", "mitigation": "Engage legal counsel immediately, consider soft-launch in single jurisdiction first"},
+        {"description": "Auction engine development complexity may exceed estimates", "severity": "medium", "mitigation": "Use proven auction library/service, keep auction rules simple for MVP"},
+        {"description": "Inventory categorization (auction vs fixed) may be contentious", "severity": "low", "mitigation": "Clear criteria: items >$1K unit value go to auction, below go to fixed-price catalog"}
+      ],
+      "overall_risk": "medium"
+    },
+    "dependencies": [
+      {"from_task": "Legal compliance review", "to_task": "Payment integration", "type": "finish_to_start"},
+      {"from_task": "Product catalog system", "to_task": "Inventory onboarding", "type": "finish_to_start"},
+      {"from_task": "KYC process design", "to_task": "Buyer onboarding", "type": "finish_to_start"},
+      {"from_task": "Platform launch", "to_task": "Launch campaign", "type": "start_to_start"},
+      {"from_task": "All tech tasks", "to_task": "Operations readiness", "type": "finish_to_start"}
+    ],
+    "approval_gates": [
+      {"name": "Legal Sign-Off", "trigger": "Before platform launch", "approver_role": "admin"},
+      {"name": "Operations Readiness", "trigger": "Before first transaction", "approver_role": "manager"},
+      {"name": "Budget Checkpoint", "trigger": "At 50% spend ($75K)", "approver_role": "owner"}
+    ]
+  }
+}
